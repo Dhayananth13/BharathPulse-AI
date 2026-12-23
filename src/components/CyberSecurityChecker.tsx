@@ -57,12 +57,12 @@ export const CyberSecurityChecker: React.FC<CyberSecurityCheckerProps> = ({
   const sampleLinks = [
     {
       label: 'Fake SBI KYC SMS',
-      url: 'http://sbi-kyc-update-login.top/verify-aadhaar',
+      url: 'https://sbi-kyc-update-login.top/verify-aadhaar',
       note: 'Lookalike bank domain & .top TLD',
     },
     {
       label: 'Free Electricity Offer',
-      url: 'http://192.168.1.104/bescom-bill-waive.apk',
+      url: 'https://192.168.1.104/bescom-bill-waive.apk',
       note: 'Raw IP host + direct APK download',
     },
     {

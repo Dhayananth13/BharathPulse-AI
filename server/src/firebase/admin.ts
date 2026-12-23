@@ -601,7 +601,7 @@ class CivicStore {
           domain: 'sbi-kyc-update-login.top',
           riskLevel: 'HIGH_RISK',
           riskScore: 92,
-          flags: ['Known phishing pattern', 'Lookalike bank domain', 'Suspicious TLD (.top)', 'Non-HTTPS protocol'],
+          flags: ['Known phishing pattern', 'Lookalike bank domain', 'Suspicious TLD (.top)', 'Insecure HTTP protocol'],
           ticketId: 'CYBER-N8N-48201',
           n8nExecutionId: 'exec_n8n_829410',
           clickedScenario: 'Only opened the page',
