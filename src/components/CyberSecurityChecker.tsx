@@ -854,7 +854,7 @@ export const CyberSecurityChecker: React.FC<CyberSecurityCheckerProps> = ({
                   type="button"
                   onClick={() => {
                     setIsClickedModalOpen(false);
-                    handleReportCyberIncident();
+                    void handleReportCyberIncident();
                   }}
                   className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors"
                 >
