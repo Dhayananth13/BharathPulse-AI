@@ -37,6 +37,8 @@ export const IncidentCard: React.FC<IncidentCardProps> = ({
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       className={`rounded-2xl border transition-all cursor-pointer overflow-hidden ${
         isSelected
           ? 'bg-white border-2 border-indigo-600 shadow-md ring-2 ring-indigo-100'
@@ -45,6 +47,12 @@ export const IncidentCard: React.FC<IncidentCardProps> = ({
           : 'bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md'
       }`}
       onClick={() => onSelect?.(incident)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect?.(incident);
+        }
+      }}
     >
       {/* Area & Location Photo Header */}
       <div className="relative h-28 w-full bg-slate-100 overflow-hidden">
