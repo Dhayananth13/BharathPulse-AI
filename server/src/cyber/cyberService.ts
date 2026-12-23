@@ -213,7 +213,7 @@ export async function analyzeSuspiciousLink(rawUrl: string): Promise<CyberScanRe
   let normalizedInput = sanitizedInput;
   if (!/^https?:\/\//i.test(normalizedInput)) {
     // If citizen entered e.g. "sbi-kyc.top/login", prepend https for URL parser
-    normalizedInput = `http://${normalizedInput}`;
+    normalizedInput = `https://${normalizedInput}`;
   }
 
   try {
