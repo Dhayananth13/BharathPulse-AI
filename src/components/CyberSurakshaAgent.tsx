@@ -125,7 +125,7 @@ export const CyberSurakshaAgent: React.FC<CyberSurakshaAgentProps> = ({
         setIsListening(false);
       };
 
-      recognition.start();
+      void recognition.start();
     } catch (e) {
       console.warn('Speech recognition start failed:', e);
       setIsListening(false);
