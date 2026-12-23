@@ -111,7 +111,15 @@ export const CityNervousSystem: React.FC<CityNervousSystemProps> = ({
           return (
             <div
               key={l.id}
+              role="button"
+              tabIndex={0}
               onClick={() => setActiveStep(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveStep(index);
+                }
+              }}
               className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all duration-300 relative ${
                 isActive
                   ? 'bg-slate-900 border-indigo-500/80 shadow-lg shadow-indigo-500/10 scale-[1.02]'
