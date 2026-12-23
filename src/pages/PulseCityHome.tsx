@@ -149,7 +149,15 @@ export const PulseCityHome: React.FC<PulseCityHomeProps> = ({
       {/* 02. Critical City Telemetry Scoreboard */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigateTab('incidents')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onNavigateTab('incidents');
+            }
+          }}
           className="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-slate-700 cursor-pointer transition-all group"
         >
           <span className="text-[11px] font-mono uppercase text-slate-500 block">Active Incidents</span>
@@ -165,7 +173,15 @@ export const PulseCityHome: React.FC<PulseCityHomeProps> = ({
         </div>
 
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigateTab('incidents')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onNavigateTab('incidents');
+            }
+          }}
           className="p-4 rounded-xl bg-[#090D16] border border-rose-950/60 hover:border-rose-500/40 cursor-pointer transition-all group"
         >
           <span className="text-[11px] font-mono uppercase text-rose-400 block">Critical Priority</span>
@@ -179,7 +195,15 @@ export const PulseCityHome: React.FC<PulseCityHomeProps> = ({
         </div>
 
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigateTab('system')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onNavigateTab('system');
+            }
+          }}
           className="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-slate-700 cursor-pointer transition-all group"
         >
           <span className="text-[11px] font-mono uppercase text-slate-500 block">AI Actions Today</span>
@@ -204,7 +228,15 @@ export const PulseCityHome: React.FC<PulseCityHomeProps> = ({
         </div>
 
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigateTab('system')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onNavigateTab('system');
+            }
+          }}
           className="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-slate-700 cursor-pointer col-span-2 sm:col-span-1"
         >
           <span className="text-[11px] font-mono uppercase text-slate-500 block">Verified Closure</span>
