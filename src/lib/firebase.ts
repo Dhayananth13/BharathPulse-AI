@@ -29,18 +29,13 @@ interface FirestoreErrorInfo {
   };
 }
 
-let app: FirebaseApp | null = null;
-let db: Firestore | null = null;
-let auth: Auth | null = null;
-let isConfigured = false;
+export const app: FirebaseApp | null = getApps().length === 0 && firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId ? initializeApp(firebaseConfig) : getApps()[0] || null;
+export const db: Firestore | null = app && firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId ? getFirestore(app, firebaseConfig.firestoreDatabaseId) : null;
+export const auth: Auth | null = app && firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId ? getAuth(app) : null;
+export const isConfigured = Boolean(app && firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
 
 try {
-  if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId) {
-    app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-    db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-    auth = getAuth(app);
-    isConfigured = true;
-
+  if (db && isConfigured) {
     // Test connection as instructed by Firebase skill
     getDocFromServer(doc(db, 'test', 'connection')).catch((err) => {
       if (err instanceof Error && err.message.includes('the client is offline')) {
@@ -90,5 +85,5 @@ export async function logoutUser(): Promise<void> {
   await signOut(auth);
 }
 
-export { app, db, auth, isConfigured, OperationType, onAuthStateChanged };
+export { OperationType, onAuthStateChanged };
 
