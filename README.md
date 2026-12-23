@@ -161,6 +161,9 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Run the API tests (no API keys needed)
+npm test
 ```
 
 ---
