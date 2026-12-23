@@ -120,7 +120,7 @@ export const CyberSecurityChecker: React.FC<CyberSecurityCheckerProps> = ({
 
   const handleCopySanitized = (text: string) => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
+      void navigator.clipboard.writeText(text);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
     }
