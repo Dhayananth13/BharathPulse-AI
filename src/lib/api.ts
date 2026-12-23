@@ -21,7 +21,7 @@ export const api = {
   },
 
   async getIncident(id: string): Promise<Incident & { actions?: AgentAction[]; notifications?: NotificationItem[] }> {
-    const res = await fetch(`${API_BASE}/incidents/${id}`);
+    const res = await fetch(`${API_BASE}/incidents/${encodeURIComponent(id)}`);
     if (!res.ok) throw new Error(`Failed to fetch incident ${id}`);
     return res.json();
   },
@@ -44,7 +44,7 @@ export const api = {
   },
 
   async verifyIncident(id: string, notes?: string, photoUrl?: string): Promise<Incident> {
-    const res = await fetch(`${API_BASE}/incidents/${id}/verify`, {
+    const res = await fetch(`${API_BASE}/incidents/${encodeURIComponent(id)}/verify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ notes, photoUrl }),
