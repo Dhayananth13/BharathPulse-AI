@@ -52,7 +52,7 @@ export async function executeFindAvailableResponseTeams(
   const ranked: RankedTeam[] = allTeams
     .map((team) => {
       const distMeters = getDistanceMeters(team.latitude, team.longitude, input.latitude, input.longitude);
-      const distanceKm = parseFloat((distMeters / 1000).toFixed(1));
+      const distanceKm = Number.parseFloat((distMeters / 1000).toFixed(1));
 
       // Capability Match Score (0 - 40 points)
       const matches = team.capabilities.filter((cap: string) =>
