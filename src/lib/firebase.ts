@@ -29,10 +29,10 @@ interface FirestoreErrorInfo {
   };
 }
 
-let app: FirebaseApp | null = null;
-let db: Firestore | null = null;
-let auth: Auth | null = null;
-let isConfigured = false;
+export let app: FirebaseApp | null = null;
+export let db: Firestore | null = null;
+export let auth: Auth | null = null;
+export let isConfigured = false;
 
 try {
   if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId) {
@@ -90,5 +90,5 @@ export async function logoutUser(): Promise<void> {
   await signOut(auth);
 }
 
-export { app, db, auth, isConfigured, OperationType, onAuthStateChanged };
+export { OperationType, onAuthStateChanged };
 
