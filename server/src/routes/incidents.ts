@@ -36,8 +36,8 @@ incidentsRouter.post('/', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Description is required' });
     }
 
-    const hasLat = typeof latitude === 'number' && !isNaN(latitude);
-    const hasLng = typeof longitude === 'number' && !isNaN(longitude);
+    const hasLat = typeof latitude === 'number' && !Number.isNaN(latitude);
+    const hasLng = typeof longitude === 'number' && !Number.isNaN(longitude);
 
     if (!hasLat && !hasLng && !address) {
       return res.status(400).json({
