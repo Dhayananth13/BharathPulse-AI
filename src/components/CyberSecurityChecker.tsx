@@ -381,7 +381,7 @@ export const CyberSecurityChecker: React.FC<CyberSecurityCheckerProps> = ({
                   type="button"
                   onClick={() => {
                     setUrlInput(item.url);
-                    handleScan(undefined, item.url);
+                    void handleScan(undefined, item.url);
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border text-left transition-all ${
                     isDarkMode
