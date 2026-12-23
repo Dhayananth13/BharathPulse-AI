@@ -90,8 +90,9 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         {/* Brand Zone */}
-        <div
-          className="flex items-center gap-3 cursor-pointer select-none shrink-0"
+        <button
+          type="button"
+          className="flex items-center gap-3 cursor-pointer select-none shrink-0 bg-transparent border-0 p-0 text-left"
           onClick={() => setActiveTab('landing')}
         >
           <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-md shadow-indigo-600/20">
@@ -110,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
               India's Autonomous City Intelligence OS
             </p>
           </div>
-        </div>
+        </button>
 
         {/* Center Minimal Navigation */}
         <nav className="hidden md:flex items-center gap-1 p-1 bg-slate-100/90 rounded-xl border border-slate-200">
