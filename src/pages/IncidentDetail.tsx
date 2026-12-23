@@ -58,8 +58,10 @@ export const IncidentDetailPage: React.FC<IncidentDetailPageProps> = ({
   };
 
   useEffect(() => {
-    loadData();
-    const interval = setInterval(loadData, 3000);
+    void loadData();
+    const interval = setInterval(() => {
+      void loadData();
+    }, 3000);
     return () => clearInterval(interval);
   }, [incidentId]);
 
