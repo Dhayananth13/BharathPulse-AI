@@ -155,7 +155,15 @@ export const AIAvatar: React.FC<AIAvatarProps> = ({
     <div className={`relative inline-flex items-center gap-2 select-none ${className}`}>
       <div
         onClick={onClick}
-        className={`relative ${sizeDimensions[size]} rounded-full flex items-center justify-center transition-all duration-300 ${
+        onKeyDown={(e) => {
+          if (onClick && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            onClick();
+          }
+        }}
+        role={onClick ? 'button' : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        className={`relative ${sizeDimensions[size]} rounded-full flex items-center justify-center transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
           onClick ? 'cursor-pointer hover:scale-105' : ''
         }`}
         style={{
