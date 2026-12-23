@@ -35,7 +35,7 @@ const __dirname = path.dirname(__filename);
 const distPath = path.resolve(__dirname, 'dist');
 
 // Cloud Run injects PORT (e.g. 8080); local dev uses 3000
-const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const PORT = process.env.PORT ? Number.parseInt(process.env.PORT, 10) : 3000;
 const isProduction =
   process.env.NODE_ENV === 'production' ||
   Boolean(process.env.K_SERVICE) ||
