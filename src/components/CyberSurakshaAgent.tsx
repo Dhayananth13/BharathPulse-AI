@@ -113,7 +113,7 @@ export const CyberSurakshaAgent: React.FC<CyberSurakshaAgentProps> = ({
         const spokenText = event.results[0][0].transcript;
         setIsListening(false);
         if (spokenText) {
-          handleSendMessage(spokenText);
+          void handleSendMessage(spokenText);
         }
       };
 
