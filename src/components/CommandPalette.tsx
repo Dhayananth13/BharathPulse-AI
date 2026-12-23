@@ -187,7 +187,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           <Search className="w-4 h-4 text-slate-400" />
           <input
             type="text"
-            autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a command or jump to feature (or press Esc to exit)..."
