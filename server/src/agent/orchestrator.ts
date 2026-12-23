@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { getGeminiClient, GEMINI_MODEL } from './gemini';
 import { agentToolDeclarations } from './schemas';
 import { BHARATPULSE_AGENT_SYSTEM_PROMPT } from './prompts';
@@ -67,7 +68,7 @@ export async function executeTool(toolName: string, args: Record<string, any>, i
   try {
     switch (toolName) {
       case 'createIncident': {
-        const incId = args.incidentId || `BP-${Math.floor(2000 + Math.random() * 900)}`;
+        const incId = args.incidentId || `BP-${Math.floor(2000 + crypto.randomInt(0, 900))}`;
         const lat = typeof args.latitude === 'number' ? args.latitude : 12.9782;
         const lng = typeof args.longitude === 'number' ? args.longitude : 77.6415;
         const classification = await executeClassifyIncident({
