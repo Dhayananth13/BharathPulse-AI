@@ -356,9 +356,7 @@ export const CyberSecurityChecker: React.FC<CyberSecurityCheckerProps> = ({
 
               {/* Security Guarantee Disclaimer */}
               <p
-                className={`text-[11px] italic ${
-                  isDarkMode ? 'text-slate-500' : 'text-slate-500'
-                }`}
+                className="text-[11px] italic text-slate-500"
               >
                 No automated scan can guarantee 100% safety. Always exercise caution.
               </p>
