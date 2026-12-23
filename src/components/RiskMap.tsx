@@ -129,9 +129,18 @@ export const RiskMap: React.FC<RiskMapProps> = ({ riskZones, incidents, onSelect
             return (
               <div
                 key={zone.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => {
                   setSelectedZone(zone);
                   onSelectZone?.(zone);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedZone(zone);
+                    onSelectZone?.(zone);
+                  }
                 }}
                 className={`p-4 rounded-xl border transition-all cursor-pointer ${
                   isSelected
