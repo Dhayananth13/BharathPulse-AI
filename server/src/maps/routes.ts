@@ -12,10 +12,10 @@ export async function calculateResponseRoute(
     typeof originLng !== 'number' ||
     typeof destLat !== 'number' ||
     typeof destLng !== 'number' ||
-    isNaN(originLat) ||
-    isNaN(originLng) ||
-    isNaN(destLat) ||
-    isNaN(destLng)
+    Number.isNaN(originLat) ||
+    Number.isNaN(originLng) ||
+    Number.isNaN(destLat) ||
+    Number.isNaN(destLng)
   ) {
     throw new Error('Invalid geographic coordinates provided for route calculation');
   }
