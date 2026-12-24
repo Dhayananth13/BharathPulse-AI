@@ -57,7 +57,7 @@ export const IncidentCard: React.FC<IncidentCardProps> = ({
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
 
         {/* Top Badges over image */}
-        <div className="absolute top-2 left-2 right-2 flex items-center justify-between gap-1.5">
+        <div className="bp-on-photo absolute top-2 left-2 right-2 flex items-center justify-between gap-1.5">
           <span className="font-mono text-[11px] font-bold text-white bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-lg border border-white/20">
             {incident.id}
           </span>

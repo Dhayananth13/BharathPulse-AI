@@ -1,20 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Activity,
-  Radio,
-  Shield,
-  ShieldAlert,
-  Map,
-  Layers,
-  Cpu,
-  LogIn,
-  LogOut,
-  Volume2,
-  VolumeX,
-  Search,
-  Moon,
-  Sun,
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { LogIn, LogOut, Volume2, VolumeX, Search, Moon, Sun } from 'lucide-react';
 import { auth, loginWithGoogle, logoutUser, onAuthStateChanged } from '../lib/firebase';
 import type { User } from 'firebase/auth';
 import { soundFx } from '../lib/soundFx';
@@ -42,6 +27,9 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [localSound, setLocalSound] = useState(() => soundFx.isEnabled());
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const islandRef = useRef<HTMLDivElement>(null);
 
   const isSoundActive = externalSoundEnabled !== undefined ? externalSoundEnabled : localSound;
 
@@ -78,172 +66,180 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
-  const navItems: { id: AppTab; label: string; icon: any }[] = [
-    { id: 'landing', label: 'OVERVIEW', icon: Activity },
-    { id: 'citizen', label: 'CITIZEN VOICE', icon: Radio },
-    { id: 'cyber', label: 'CYBER CHECKER', icon: ShieldAlert },
-    { id: 'dashboard', label: 'COMMAND CENTER', icon: Map },
-    { id: 'risk', label: 'RISK INTEL', icon: Shield },
+  // Loose header text would run into the page once it scrolls underneath
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Close the small-screen menu on Escape or a tap outside it
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const onPointer = (e: PointerEvent) => {
+      if (!islandRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [menuOpen]);
+
+  const navItems: { id: AppTab; label: string; hint: string }[] = [
+    { id: 'landing', label: 'Overview', hint: 'Home' },
+    { id: 'citizen', label: 'Citizen voice', hint: 'Report a problem' },
+    { id: 'cyber', label: 'Link checker', hint: 'Scan a link' },
+    { id: 'dashboard', label: 'Command center', hint: 'Map and queue' },
+    { id: 'risk', label: 'Risk', hint: 'Forecast' },
   ];
 
-  return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-        {/* Brand Zone */}
-        <div
-          className="flex items-center gap-3 cursor-pointer select-none shrink-0"
-          onClick={() => setActiveTab('landing')}
-        >
-          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-md shadow-indigo-600/20">
-            <Activity className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-sm sm:text-base tracking-wider text-slate-900">
-                BHARAT<span className="text-indigo-600">PULSE</span>
-              </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold">
-                2030
-              </span>
-            </div>
-            <p className="text-[10px] text-slate-500 hidden xl:block font-medium">
-              India's Autonomous City Intelligence OS
-            </p>
-          </div>
-        </div>
+  const go = (id: AppTab) => {
+    setActiveTab(id);
+    setMenuOpen(false);
+    soundFx.playSignalReceived();
+  };
 
-        {/* Center Minimal Navigation */}
-        <nav className="hidden md:flex items-center gap-1 p-1 bg-slate-100/90 rounded-xl border border-slate-200">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
+  const current = navItems.find((item) => item.id === activeTab) ?? navItems[0];
+
+  const authButton = currentUser ? (
+    <span className="inline-flex items-center gap-2">
+      {currentUser.photoURL ? (
+        <img
+          src={currentUser.photoURL}
+          alt={currentUser.displayName || 'User'}
+          className="w-7 h-7 rounded-full object-cover"
+        />
+      ) : (
+        <span className="w-7 h-7 rounded-full bg-indigo-600 text-white grid place-items-center text-xs">
+          {currentUser.displayName ? currentUser.displayName[0] : 'U'}
+        </span>
+      )}
+      <button type="button" onClick={handleSignOut} title="Sign out" aria-label="Sign out" className="p-1.5">
+        <LogOut className="w-4 h-4" />
+      </button>
+    </span>
+  ) : (
+    <button type="button" onClick={handleSignIn} className="bp-btn bp-btn-cta">
+      <LogIn className="w-3.5 h-3.5" />
+      Sign in
+    </button>
+  );
+
+  return (
+    <header className={`bp-hdr ${scrolled ? 'scrolled' : ''}`}>
+      <div className="bp-hdr-side">
+        <button type="button" className="bp-logo bp-fade" onClick={() => setActiveTab('landing')}>
+          <span className="bp-orb w-[26px] h-[26px]" />
+          BharatPulse
+        </button>
+      </div>
+
+      <div className="bp-island" ref={islandRef}>
+        <div className="bp-island-bar">
+          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
+            {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => {
-                  setActiveTab(item.id);
-                  soundFx.playSignalReceived();
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider font-mono flex items-center gap-1.5 transition-all whitespace-nowrap ${
-                  isActive
-                    ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/80 font-bold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-                }`}
+                className="bp-island-link"
+                aria-current={activeTab === item.id ? 'page' : undefined}
+                onClick={() => go(item.id)}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-indigo-600' : 'text-slate-500'}`} />
-                <span>{item.label}</span>
+                {item.label}
               </button>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="lg:hidden flex items-center gap-2.5 pl-2 text-[15px] mr-auto"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="bp-orb w-[24px] h-[24px]" />
+            {current.label}
+          </button>
 
-        {/* Right Action Controls */}
-        <div className="flex items-center gap-2">
-          {/* Command Palette Button */}
           {onOpenCommandPalette && (
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono text-slate-600 hover:text-slate-900 bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-colors"
-              title="Command Palette (Cmd+K)"
+              className="bp-island-ico"
+              title="Command palette (Cmd+K)"
+              aria-label="Open command palette"
             >
-              <Search className="w-3 h-3 text-slate-500" />
-              <span className="text-[11px] font-semibold">⌘K</span>
+              <Search className="w-4 h-4" />
             </button>
           )}
-
-          {/* Sound Toggle */}
           <button
             type="button"
             onClick={handleToggleSound}
-            className={`p-2 rounded-lg border transition-colors ${
-              isSoundActive
-                ? 'bg-indigo-50 border-indigo-200 text-indigo-600'
-                : 'bg-slate-100 border-slate-200 text-slate-400 hover:text-slate-600'
-            }`}
+            className="bp-island-ico"
             title={isSoundActive ? 'Mute Sound' : 'Enable Sound'}
+            aria-label={isSoundActive ? 'Mute sound' : 'Turn sound on'}
           >
-            {isSoundActive ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+            {isSoundActive ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
-
-          {/* Light / Dark Mode Toggle */}
           {onToggleDarkMode && (
             <button
               type="button"
               onClick={onToggleDarkMode}
-              className={`p-2 rounded-lg border transition-colors ${
-                isDarkMode
-                  ? 'bg-slate-800 border-slate-700 text-amber-400'
-                  : 'bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900'
-              }`}
+              className="bp-island-ico"
               title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           )}
+          <button
+            type="button"
+            className="bp-burger lg:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="bp-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <i />
+            <i />
+          </button>
+        </div>
 
-          {/* Municipal Emergency & Operational Status */}
-          <div className="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-slate-700 dark:text-slate-300 font-semibold">1930 Cyber · 112 SOS</span>
-          </div>
-
-          {/* Google Auth Status */}
-          {currentUser ? (
-            <div className="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1">
-              {currentUser.photoURL ? (
-                <img
-                  src={currentUser.photoURL}
-                  alt={currentUser.displayName || 'User'}
-                  className="w-5 h-5 rounded-full object-cover border border-indigo-400/40"
-                />
-              ) : (
-                <div className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">
-                  {currentUser.displayName ? currentUser.displayName[0] : 'U'}
-                </div>
-              )}
-              <button
-                type="button"
-                onClick={handleSignOut}
-                title="Sign out"
-                className="text-slate-400 hover:text-red-500 p-0.5 rounded transition-colors"
-              >
-                <LogOut className="w-3 h-3" />
-              </button>
+        <div id="bp-menu" className={`bp-island-panel lg:hidden ${menuOpen ? 'open' : ''}`}>
+          <div>
+            <nav aria-label="Main">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="bp-island-item"
+                  aria-current={activeTab === item.id ? 'page' : undefined}
+                  onClick={() => go(item.id)}
+                >
+                  {item.label}
+                  <small>{item.hint}</small>
+                </button>
+              ))}
+            </nav>
+            <div className="flex items-center justify-between gap-3 px-4 py-4 border-t border-white/10 text-[13px]">
+              <span className="flex gap-4">
+                <a href="tel:112">112 Emergency</a>
+                <a href="tel:1930">1930 Cyber</a>
+              </span>
+              <span className="[&_.bp-btn]:min-h-9 [&_.bp-btn]:px-4 [&_.bp-btn]:bg-white [&_.bp-btn]:text-[#111]">{authButton}</span>
             </div>
-          ) : (
-            <button
-              type="button"
-              onClick={handleSignIn}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 hover:border-slate-300 hover:bg-slate-200 hover:text-slate-900 transition-all"
-            >
-              <LogIn className="w-3.5 h-3.5 text-indigo-600" />
-              <span className="hidden sm:inline text-xs font-semibold">Sign In</span>
-            </button>
-          )}
+          </div>
         </div>
       </div>
 
-      {/* Mobile Secondary Tab Navigation Bar */}
-      <div className="md:hidden flex items-center justify-around px-2 py-1.5 bg-white border-t border-slate-200 overflow-x-auto text-[11px] font-mono">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => {
-                setActiveTab(item.id);
-                soundFx.playSignalReceived();
-              }}
-              className={`px-2 py-1 rounded-md transition-colors ${
-                isActive ? 'text-indigo-700 font-bold bg-indigo-50 border border-indigo-200' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+      <div className="bp-hdr-side end">
+        <span className="bp-fade hidden xl:flex gap-4 text-[13px] text-slate-600">
+          <a href="tel:112" className="hover:text-slate-900">112 Emergency</a>
+          <a href="tel:1930" className="hover:text-slate-900">1930 Cyber</a>
+        </span>
+        {authButton}
       </div>
     </header>
   );

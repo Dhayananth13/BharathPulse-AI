@@ -209,26 +209,23 @@ export const VoiceAgent: React.FC<VoiceAgentProps> = ({
   };
 
   return (
-    <div className="max-w-2xl mx-auto py-6 px-4 select-none">
+    <div className="max-w-3xl mx-auto select-none">
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xl relative overflow-hidden text-center">
-        {/* Ambient Top Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-
         {/* Top Controls: SETU Identity & Language Selector */}
-        <div className="flex items-center justify-between pb-6 border-b border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
             <AIAvatar personaId="setu" size="sm" state={status === 'listening' ? 'listening' : 'idle'} />
             <div className="text-left">
               <span className="font-bold text-xs text-slate-900 tracking-wide block">
-                SETU · CITIZEN AI
+                SETU, your voice guide
               </span>
               <span className="text-[10px] text-emerald-600 font-mono font-semibold">
-                Multilingual Voice Bridge · 2030
+                Speaks your language
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setIsContinuousListening(!isContinuousListening)}
@@ -257,10 +254,10 @@ export const VoiceAgent: React.FC<VoiceAgentProps> = ({
 
         {/* Main Minimalist Question Heading */}
         <div className="pt-8 pb-4">
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            WHAT'S HAPPENING?
+          <h2 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
+            What’s happening?
           </h2>
-          <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
+          <p className="text-base text-slate-600 mt-3 max-w-md mx-auto">
             Speak naturally in your mother tongue. SETU understands and activates municipal response.
           </p>
         </div>
@@ -302,18 +299,18 @@ export const VoiceAgent: React.FC<VoiceAgentProps> = ({
               <button
                 type="button"
                 onClick={handleOrbClick}
-                className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-indigo-600/20"
+                className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-indigo-600/20"
               >
                 <Mic className="w-4 h-4" />
-                <span>TALK TO SETU</span>
+                <span>Talk to SETU</span>
               </button>
               <button
                 type="button"
                 onClick={() => setShowTypeInput(!showTypeInput)}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-200 flex items-center gap-1.5 transition-colors"
+                className="px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-200 flex items-center gap-1.5 transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-slate-500" />
-                <span>{showTypeInput ? 'Hide Typing' : 'TYPE INSTEAD'}</span>
+                <span>{showTypeInput ? 'Hide typing' : 'Type instead'}</span>
               </button>
             </div>
           )}

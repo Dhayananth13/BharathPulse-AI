@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Header } from './components/Header';
-import { Sidebar } from './components/Sidebar';
+import { BootScreen } from './components/BootScreen';
 import { LandingHero } from './components/LandingHero';
 import { CitizenPage } from './pages/Citizen';
 import { CybersecurityPage } from './pages/CybersecurityPage';
@@ -142,9 +142,45 @@ export default function App() {
     setDetailedIncidentId(id);
   };
 
+  const isLanding = activeTab === 'landing' && !detailedIncidentId;
+
+  // The opening screen plays once per browser session, on the overview only
+  const [booting, setBooting] = useState(() => {
+    if (window.location.pathname !== '/') return false;
+    try {
+      return !sessionStorage.getItem('bp-booted');
+    } catch {
+      return false;
+    }
+  });
+  const finishBoot = useCallback(() => {
+    try {
+      sessionStorage.setItem('bp-booted', '1');
+    } catch {
+      /* storage blocked: the screen simply plays again next time */
+    }
+    setBooting(false);
+  }, []);
+  const bootSteps = useMemo(
+    () => [
+      { label: 'Load incident queue', ready: incidents.length > 0 },
+      { label: 'Find response crews', ready: teams.length > 0 },
+      { label: 'Map schools and hospitals', ready: facilities.length > 0 },
+      { label: 'Read risk zones', ready: riskZones.length > 0 },
+      { label: 'Ready to listen', ready: true },
+    ],
+    [incidents.length, teams.length, facilities.length, riskZones.length]
+  );
+
+  // Start each page at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab, detailedIncidentId]);
+
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'} flex flex-col font-sans selection:bg-amber-200 selection:text-slate-900`}>
-      {/* Header */}
+    <div className="min-h-screen flex flex-col font-sans">
+      {booting && <BootScreen steps={bootSteps} onDone={finishBoot} />}
+
       <Header
         activeTab={detailedIncidentId ? 'dashboard' : activeTab}
         setActiveTab={navigateToTab}
@@ -152,16 +188,8 @@ export default function App() {
         onToggleDarkMode={handleToggleDarkMode}
       />
 
-      <div className="flex-1 flex max-w-7xl w-full mx-auto">
-        {/* Sidebar */}
-        <Sidebar
-          activeTab={detailedIncidentId ? 'dashboard' : activeTab}
-          setActiveTab={navigateToTab}
-          isDarkMode={isDarkMode}
-        />
-
-        {/* Main Content View */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0 overflow-hidden">
+      <div className="flex-1 flex w-full">
+        <main className={isLanding ? 'flex-1 min-w-0' : 'flex-1 min-w-0 max-w-[1280px] mx-auto px-4 sm:px-6 pt-20 pb-16'}>
           {/* Router Switching */}
           {detailedIncidentId ? (
             <IncidentDetailPage
@@ -174,6 +202,9 @@ export default function App() {
               onOpenVoice={() => navigateToTab('citizen')}
               onOpenDashboard={() => navigateToTab('dashboard')}
               onOpenCyber={() => navigateToTab('cyber')}
+              onViewIncident={navigateToIncident}
+              incidents={incidents}
+              teams={teams}
             />
           ) : activeTab === 'citizen' ? (
             <CitizenPage
@@ -189,7 +220,6 @@ export default function App() {
               }}
               onOpenDashboard={() => navigateToTab('dashboard')}
               isDarkMode={isDarkMode}
-              onToggleDarkMode={handleToggleDarkMode}
             />
           ) : activeTab === 'dashboard' ? (
             <DashboardPage

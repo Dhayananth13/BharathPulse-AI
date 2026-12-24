@@ -1,0 +1,184 @@
+/* Dark theme for screens written with light-only utilities (bg-white,
+   text-slate-900 and so on). Unlayered on purpose, so it wins over Tailwind's
+   utilities. Dark panels (bg-slate-900 and up) already read well and are kept. */
+
+.dark .bg-amber-100,
+.dark .bg-amber-100\/80,
+.dark .bg-orange-100 { background-color: rgb(247 151 67 / .15); }
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/40,
+.dark .bg-amber-50\/50,
+.dark .bg-amber-50\/70,
+.dark .bg-amber-50\/80,
+.dark .bg-orange-50,
+.dark .bg-orange-50\/60 { background-color: rgb(247 151 67 / .08); }
+
+.dark .bg-cyan-100 { background-color: rgb(118 165 196 / .15); }
+
+.dark .bg-cyan-50,
+.dark .bg-cyan-50\/40 { background-color: rgb(118 165 196 / .08); }
+
+.dark .bg-emerald-100,
+.dark .bg-emerald-100\/50,
+.dark .hover\:bg-emerald-100:hover { background-color: rgb(127 207 143 / .15); }
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/40,
+.dark .bg-emerald-50\/50,
+.dark .bg-emerald-50\/60,
+.dark .bg-emerald-50\/70 { background-color: rgb(127 207 143 / .08); }
+
+.dark .bg-indigo-100 { background-color: rgb(255 255 255 / .15); }
+
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/50,
+.dark .bg-indigo-50\/60,
+.dark .bg-indigo-50\/70,
+.dark .bg-indigo-50\/80 { background-color: rgb(255 255 255 / .08); }
+
+.dark .bg-purple-100 { background-color: rgb(154 139 189 / .15); }
+
+.dark .bg-purple-50,
+.dark .bg-purple-50\/50 { background-color: rgb(154 139 189 / .08); }
+
+.dark .bg-rose-100,
+.dark .hover\:bg-rose-100:hover { background-color: rgb(236 107 118 / .15); }
+
+.dark .bg-rose-50,
+.dark .bg-rose-50\/40,
+.dark .bg-rose-50\/50,
+.dark .bg-rose-50\/80 { background-color: rgb(236 107 118 / .08); }
+
+.dark .bg-slate-100,
+.dark .bg-slate-100\/90,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-100\/80:hover { background-color: #2f3136; }
+
+.dark .bg-slate-200,
+.dark .hover\:bg-slate-200:hover { background-color: #3a3c42; }
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/40,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/80,
+.dark .hover\:bg-slate-50:hover { background-color: #202126; }
+
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/95,
+.dark .hover\:bg-white\/60:hover { background-color: #25272c; }
+
+.dark .hover\:text-indigo-600:hover,
+.dark .text-indigo-600,
+.dark .text-indigo-700,
+.dark .text-indigo-800,
+.dark .text-indigo-900,
+.dark .text-indigo-950,
+.dark .text-slate-800 { color: #dcdee1; }
+
+.dark .hover\:text-rose-600:hover,
+.dark .text-rose-600,
+.dark .text-rose-700 { color: var(--color-rose-400); }
+
+.dark .hover\:text-slate-600:hover,
+.dark .text-slate-600 { color: #b0b4ba; }
+
+.dark .hover\:text-slate-700:hover,
+.dark .text-slate-700 { color: #c9ccd1; }
+
+.dark .hover\:text-slate-900:hover,
+.dark .text-slate-900 { color: #ececee; }
+
+.dark .text-amber-600,
+.dark .text-amber-700,
+.dark .text-orange-600,
+.dark .text-orange-700 { color: var(--color-amber-400); }
+
+.dark .text-amber-800,
+.dark .text-amber-900,
+.dark .text-amber-950,
+.dark .text-orange-800,
+.dark .text-orange-900,
+.dark .text-orange-950 { color: var(--color-amber-300); }
+
+.dark .text-cyan-600,
+.dark .text-cyan-700 { color: var(--color-cyan-400); }
+
+.dark .text-cyan-800,
+.dark .text-cyan-900 { color: var(--color-cyan-300); }
+
+.dark .text-emerald-600,
+.dark .text-emerald-700 { color: var(--color-emerald-400); }
+
+.dark .text-emerald-800,
+.dark .text-emerald-900,
+.dark .text-emerald-950 { color: var(--color-emerald-300); }
+
+.dark .text-purple-600,
+.dark .text-purple-700 { color: var(--color-purple-400); }
+
+.dark .text-purple-800,
+.dark .text-purple-900 { color: var(--color-purple-300); }
+
+.dark .text-rose-800,
+.dark .text-rose-900 { color: var(--color-rose-300); }
+
+.dark .text-slate-400,
+.dark .text-slate-500 { color: #9a9ea6; }
+
+.dark .border-amber-200,
+.dark .border-amber-200\/60,
+.dark .border-orange-200 { border-color: rgb(247 151 67 / .2); }
+
+.dark .border-amber-300,
+.dark .border-orange-300 { border-color: rgb(247 151 67 / .32); }
+
+.dark .border-cyan-200 { border-color: rgb(118 165 196 / .2); }
+
+.dark .border-cyan-300 { border-color: rgb(118 165 196 / .32); }
+
+.dark .border-emerald-200,
+.dark .border-emerald-200\/60 { border-color: rgb(127 207 143 / .2); }
+
+.dark .border-emerald-300 { border-color: rgb(127 207 143 / .32); }
+
+.dark .border-indigo-100,
+.dark .border-indigo-200 { border-color: rgb(255 255 255 / .2); }
+
+.dark .border-indigo-300 { border-color: rgb(255 255 255 / .32); }
+
+.dark .border-purple-200 { border-color: rgb(154 139 189 / .2); }
+
+.dark .border-purple-300 { border-color: rgb(154 139 189 / .32); }
+
+.dark .border-rose-200,
+.dark .border-rose-200\/60 { border-color: rgb(236 107 118 / .2); }
+
+.dark .border-rose-300 { border-color: rgb(236 107 118 / .32); }
+
+.dark .border-slate-100 { border-color: rgb(255 255 255 / .06); }
+
+.dark .border-slate-200,
+.dark .border-slate-200\/60,
+.dark .border-slate-200\/80 { border-color: rgb(255 255 255 / .09); }
+
+.dark .border-slate-300,
+.dark .hover\:border-slate-300:hover { border-color: rgb(255 255 255 / .16); }
+
+
+/* Primary actions flip to white wherever the surface behind them is dark */
+.dark .bg-indigo-600,
+.bg-slate-900 .bg-indigo-600 { background-color: #fff; color: #111; }
+.dark .bg-indigo-600 .text-white,
+.bg-slate-900 .bg-indigo-600 .text-white { color: #111; }
+.dark .hover\:bg-indigo-700:hover,
+.bg-slate-900 .hover\:bg-indigo-700:hover { background-color: #e2e3e6; }
+.dark .border-indigo-600 { border-color: #ececee; }
+.dark .ring-indigo-100 { --tw-ring-color: rgb(255 255 255 / 0.12); }
+/* Labels that sit on saffron keep their dark ink */
+.dark .bg-amber-500.text-slate-900 { color: #08080a; }
+
+/* Badges on top of photos need a solid backing */
+.dark .bp-on-photo .rounded-full.border { background-color: rgb(20 21 24 / 0.88); }

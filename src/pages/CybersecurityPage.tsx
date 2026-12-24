@@ -12,8 +12,6 @@ import {
   Activity,
   ArrowRight,
   ExternalLink,
-  Moon,
-  Sun,
 } from 'lucide-react';
 import { CyberSecurityChecker } from '../components/CyberSecurityChecker';
 import { CyberSurakshaAgent } from '../components/CyberSurakshaAgent';
@@ -26,14 +24,12 @@ interface CybersecurityPageProps {
   onIncidentCreated?: (incidentId: string) => void;
   onOpenDashboard?: () => void;
   isDarkMode?: boolean;
-  onToggleDarkMode?: () => void;
 }
 
 export const CybersecurityPage: React.FC<CybersecurityPageProps> = ({
   onIncidentCreated,
   onOpenDashboard,
   isDarkMode = false,
-  onToggleDarkMode,
 }) => {
   const [currentScan, setCurrentScan] = useState<CyberScanResult | null>(null);
   const [stats, setStats] = useState<CyberStats>({
@@ -122,38 +118,22 @@ export const CybersecurityPage: React.FC<CybersecurityPageProps> = ({
   return (
     <div className={`space-y-6 ${isDarkMode ? 'dark' : ''}`}>
       {/* Top Banner & Mode Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-              CYBERSECURITY — SUSPICIOUS LINK CHECKER
+            <h1 className="text-3xl sm:text-[42px] leading-[1.05] font-black text-slate-900 tracking-tight">
+              Suspicious link checker
             </h1>
             <span className="px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-400 border border-cyan-300 dark:border-cyan-800 text-[10px] font-bold">
-              CITIZEN PROTECTION
+              For citizens
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Real-time phishing detection, brand impersonation analysis & n8n municipal crime reporting.
+          <p className="text-base text-slate-500 mt-2">
+            Paste a link from an SMS or WhatsApp message to see if it’s safe, and report it if it isn’t.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          {onToggleDarkMode && (
-            <button
-              type="button"
-              onClick={onToggleDarkMode}
-              className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors ${
-                isDarkMode
-                  ? 'bg-slate-800 border-slate-700 text-amber-400 hover:bg-slate-700'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
-              }`}
-              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              <span className="text-[11px] font-mono">{isDarkMode ? 'LIGHT' : 'DARK'}</span>
-            </button>
-          )}
-
           {onOpenDashboard && (
             <button
               type="button"

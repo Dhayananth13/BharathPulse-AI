@@ -194,7 +194,7 @@ export const AIAvatar: React.FC<AIAvatarProps> = ({
       {showBadge && (
         <div className="flex flex-col text-left">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-bold tracking-wider text-slate-100">{persona.name}</span>
+            <span className="text-xs font-bold tracking-wider">{persona.name}</span>
             <span
               className="text-[9px] uppercase px-1.5 py-0.2 rounded font-mono font-semibold"
               style={{

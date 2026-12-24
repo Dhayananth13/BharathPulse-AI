@@ -109,7 +109,7 @@ export const IncidentDetailPage: React.FC<IncidentDetailPageProps> = ({
     return (
       <div className="py-24 text-center text-slate-400 space-y-4">
         <AlertTriangle className="w-10 h-10 mx-auto text-amber-400" />
-        <p className="text-base text-white font-bold">Incident {incidentId} not found.</p>
+        <p className="text-base text-slate-900 font-bold">Incident {incidentId} not found.</p>
         <button
           onClick={onBack}
           className="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold"
@@ -213,7 +213,7 @@ export const IncidentDetailPage: React.FC<IncidentDetailPageProps> = ({
         </div>
 
         {/* Active Avatar & Verification Actions */}
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex flex-wrap items-center gap-4 md:shrink-0">
           <AIAvatar
             personaId={activePersona.id}
             size="lg"

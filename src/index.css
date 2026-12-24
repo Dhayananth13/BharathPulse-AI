@@ -1,1 +1,303 @@
 @import "tailwindcss";
+@import "./styles/dark.css";
+@import "./styles/landing.css";
+
+/* The toggle in the header sets .dark on <html>; without this line Tailwind
+   follows the operating system instead and the toggle is ignored. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette. Existing utility classes keep their names, so remapping the scales
+   here restyles every screen at once:
+   slate = neutral greys, indigo = ink (primary actions), amber = saffron accent.
+   Rose stays reserved for critical and high-risk states. */
+@theme {
+  --font-sans: "Geist", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Telugu", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 450;
+  --font-weight-black: 450;
+  --tracking-tight: -0.035em;
+  --tracking-wider: 0.03em;
+  --tracking-widest: 0.05em;
+
+  --radius-lg: 0.7rem;
+  --radius-xl: 0.95rem;
+  --radius-2xl: 1.4rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-xs: 0 1px 2px rgb(8 8 10 / 0.03);
+  --shadow-sm: 0 1px 2px rgb(8 8 10 / 0.05);
+  --shadow-md: 0 1px 2px rgb(8 8 10 / 0.04), 0 10px 30px rgb(8 8 10 / 0.04);
+  --shadow-lg: 0 14px 40px rgb(8 8 10 / 0.07);
+  --shadow-xl: 0 24px 60px rgb(8 8 10 / 0.08);
+
+  --color-slate-50: #f4f4f5;
+  --color-slate-100: #ebebed;
+  --color-slate-200: #e2e3e6;
+  --color-slate-300: #c9cbcf;
+  --color-slate-400: #767b83;
+  --color-slate-500: #646b76;
+  --color-slate-600: #4b515b;
+  --color-slate-700: #373e49;
+  --color-slate-800: #232428;
+  --color-slate-900: #0f1012;
+  --color-slate-950: #08080a;
+
+  --color-indigo-50: #f0f0f2;
+  --color-indigo-100: #e5e6e7;
+  --color-indigo-200: #d9dbde;
+  --color-indigo-300: #c3c6cb;
+  --color-indigo-400: #a8acb2;
+  --color-indigo-500: #373e49;
+  --color-indigo-600: #111111;
+  --color-indigo-700: #2a2b2f;
+  --color-indigo-800: #373e49;
+  --color-indigo-900: #1a1b1f;
+  --color-indigo-950: #1a1b1f;
+
+  --color-amber-50: #fff5ea;
+  --color-amber-100: #ffe8d0;
+  --color-amber-200: #f9d3ab;
+  --color-amber-300: #f8b575;
+  --color-amber-400: #f79743;
+  --color-amber-500: #ee7a14;
+  --color-amber-600: #bd5600;
+  --color-amber-700: #9b4500;
+  --color-amber-800: #7e3904;
+  --color-amber-900: #65300b;
+  --color-amber-950: #3a1a03;
+
+  --color-emerald-50: #eef6ec;
+  --color-emerald-100: #dcecd7;
+  --color-emerald-200: #c5dfbd;
+  --color-emerald-300: #9fcd95;
+  --color-emerald-400: #7fcf8f;
+  --color-emerald-500: #4f9a45;
+  --color-emerald-600: #3d7f34;
+  --color-emerald-700: #336b2c;
+  --color-emerald-800: #2a5625;
+  --color-emerald-900: #214520;
+  --color-emerald-950: #12260f;
+
+  --color-cyan-50: #eff4f8;
+  --color-cyan-100: #dfe9f1;
+  --color-cyan-200: #c6d8e5;
+  --color-cyan-300: #9fc0d6;
+  --color-cyan-400: #76a5c4;
+  --color-cyan-500: #4d86ab;
+  --color-cyan-600: #386e92;
+  --color-cyan-700: #2e5a78;
+  --color-cyan-800: #264a63;
+  --color-cyan-900: #1f3c50;
+  --color-cyan-950: #12242f;
+
+  --color-rose-50: #fdf0f1;
+  --color-rose-100: #fbe0e2;
+  --color-rose-200: #f5c6ca;
+  --color-rose-300: #f09aa1;
+  --color-rose-400: #ec6b76;
+  --color-rose-500: #dd2c3e;
+  --color-rose-600: #c8102e;
+  --color-rose-700: #a50d26;
+  --color-rose-800: #861022;
+  --color-rose-900: #6c1220;
+  --color-rose-950: #36060e;
+
+  --color-purple-50: #f4f2f8;
+  --color-purple-100: #e9e5f1;
+  --color-purple-200: #d6cfe5;
+  --color-purple-300: #b9aed2;
+  --color-purple-400: #9a8bbd;
+  --color-purple-500: #7b69a6;
+  --color-purple-600: #63528d;
+  --color-purple-700: #514374;
+  --color-purple-800: #42375e;
+  --color-purple-900: #352c4b;
+  --color-purple-950: #1d1829;
+}
+
+:root {
+  --bp-bg: #f4f4f5;
+  --bp-card: #ffffff;
+  --bp-pane: #ebebed;
+  --bp-ink: #08080a;
+  --bp-ink-2: #373e49;
+  --bp-ink-3: #4b515b;
+  --bp-mut: #646b76;
+  --bp-hl: #e2e3e6;
+  --bp-line: #c9cbcf;
+  --bp-dot: rgb(8 8 10 / 0.09);
+  --bp-cta: #111111;
+  --bp-cta-ink: #ffffff;
+  --bp-cta-hover: #2a2b2f;
+  --bp-acc: #ee7a14;
+  --bp-green: #3d7f34;
+  --bp-green-soft: #e0ecdd;
+  --bp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+:root.dark {
+  --bp-bg: #1b1c20;
+  --bp-card: #25272c;
+  --bp-pane: #2a2c31;
+  --bp-ink: #ececee;
+  --bp-ink-2: #c9ccd1;
+  --bp-ink-3: #b0b4ba;
+  --bp-mut: #9a9ea6;
+  --bp-hl: rgb(255 255 255 / 0.09);
+  --bp-line: #5a5d63;
+  --bp-dot: rgb(255 255 255 / 0.07);
+  --bp-cta: #ffffff;
+  --bp-cta-ink: #111111;
+  --bp-cta-hover: #e2e3e6;
+  --bp-acc: #f79743;
+  --bp-green: #8bdc9c;
+  --bp-green-soft: #2b3a30;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bp-bg);
+  color: var(--bp-ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #fbd9b6; color: #08080a; }
+button, [role="button"], label[title] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:where(a, button, [role="button"], input, textarea):focus-visible {
+  outline: 2px solid var(--bp-acc);
+  outline-offset: 3px;
+}
+
+/* Primary buttons are full pills in every screen */
+button.bg-indigo-600,
+button.bg-emerald-600,
+button.bg-amber-500 { border-radius: 999px; }
+/* Small arbitrary sizes used across the app sit just under readable */
+.text-\[9px\] { font-size: 10px; }
+.text-\[10px\] { font-size: 11px; }
+
+/* Shared pieces */
+.bp-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--bp-mut);
+}
+.bp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s var(--bp-ease);
+}
+.bp-btn:active { transform: scale(0.98); }
+.bp-btn-cta {
+  background: var(--bp-cta);
+  color: var(--bp-cta-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.bp-btn-cta:hover { background: var(--bp-cta-hover); }
+.bp-btn-glass {
+  color: var(--bp-ink);
+  background: linear-gradient(var(--bp-card), var(--bp-bg));
+  border: 1px solid var(--bp-line);
+}
+.bp-btn-glass:hover { background: var(--bp-card); }
+
+/* Little static orb: nav, boot, map of the gap */
+.bp-orb {
+  display: block;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 74%, rgb(120 190 130 / 0.85), transparent 34%),
+    radial-gradient(circle at 26% 30%, rgb(255 178 102 / 0.95), transparent 38%),
+    radial-gradient(circle at 60% 26%, rgb(190 214 245 / 0.8), transparent 40%),
+    #27468c;
+  box-shadow: inset 0 0 6px rgb(255 255 255 / 0.35);
+}
+
+/* Navigation island */
+.bp-hdr {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 20px;
+  pointer-events: none;
+}
+.bp-hdr > * { pointer-events: auto; }
+.bp-hdr-side { flex: 1 1 0; display: flex; align-items: center; min-height: 46px; gap: 14px; }
+.bp-hdr-side.end { justify-content: flex-end; }
+.bp-fade { transition: opacity 0.25s, visibility 0.25s; }
+.bp-hdr.scrolled .bp-fade { opacity: 0; visibility: hidden; }
+.bp-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; color: var(--bp-ink); }
+.bp-island {
+  width: max-content;
+  color: #fff;
+  background: #111;
+  border-radius: 23px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 40px rgb(8 8 10 / 0.16);
+  overflow: hidden;
+}
+.dark .bp-island { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 16px 40px rgb(0 0 0 / 0.4); }
+.bp-island-bar { display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 8px; }
+.bp-island-link {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: rgb(255 255 255 / 0.68);
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s;
+}
+.bp-island-link:hover { color: #fff; }
+.bp-island-link[aria-current="page"] { color: #fff; background: rgb(255 255 255 / 0.14); }
+.bp-island-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: rgb(255 255 255 / 0.8); flex: none; }
+.bp-island-ico:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+.bp-island-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--bp-ease); }
+.bp-island-panel.open { grid-template-rows: 1fr; }
+.bp-island-panel > div { overflow: hidden; visibility: hidden; transition: visibility 0.45s; }
+.bp-island-panel.open > div { visibility: visible; }
+.bp-island-item {
+  display: flex; justify-content: space-between; align-items: baseline;
+  width: 100%; padding: 13px 18px; font-size: 18px; text-align: left; letter-spacing: -0.02em;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+.bp-island-item small { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; color: rgb(255 255 255 / 0.6); }
+.bp-burger { display: none; place-content: center; gap: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / 0.13); flex: none; }
+.bp-burger i { width: 13px; height: 1.5px; background: #fff; transition: transform 0.3s var(--bp-ease); }
+.bp-burger[aria-expanded="true"] i:first-child { transform: translateY(2.75px) rotate(45deg); }
+.bp-burger[aria-expanded="true"] i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+@media (max-width: 1023px) {
+  .bp-hdr { padding: 12px; }
+  .bp-hdr-side { display: none; }
+  .bp-island { width: 100%; }
+  .bp-burger { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

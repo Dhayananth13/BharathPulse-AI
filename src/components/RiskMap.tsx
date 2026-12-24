@@ -10,7 +10,7 @@ interface RiskMapProps {
 
 export const RiskMap: React.FC<RiskMapProps> = ({ riskZones, incidents, onSelectZone }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-  const [selectedZone, setSelectedZone] = useState<RiskZone | null>(riskZones[0] || null);
+  const [pickedZone, setSelectedZone] = useState<RiskZone | null>(null);
 
   const categories = [
     { id: 'ALL', label: 'All Hazards', icon: Layers },
@@ -25,6 +25,9 @@ export const RiskMap: React.FC<RiskMapProps> = ({ riskZones, incidents, onSelect
     ? riskZones
     : riskZones.filter((z) => z.category === selectedCategory);
 
+  // Zones arrive after the first render, so fall back to the first one listed
+  const selectedZone = filteredZones.find((z) => z.id === pickedZone?.id) ?? filteredZones[0] ?? null;
+
   const clusteredIncidents = incidents.filter((i) => !!i.clusterHypothesis);
 
   return (
@@ -34,15 +37,15 @@ export const RiskMap: React.FC<RiskMapProps> = ({ riskZones, incidents, onSelect
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-800 font-mono text-[10px] font-bold uppercase border border-rose-200">
-              PROTOTYPE RISK MODEL
+              Prototype model
             </span>
-            <span className="text-xs text-slate-500 font-mono">BENGALURU 2030 RESILIENCE SIMULATION</span>
+            <span className="text-xs text-slate-500 font-mono">Simulated for Bengaluru, 2030</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
-            City Risk Intelligence & Predictive Vulnerability
+          <h2 className="text-3xl sm:text-[42px] leading-[1.05] font-black text-slate-900 tracking-tight mt-3">
+            Risk forecast
           </h2>
-          <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-            Synthesizes real-time citizen reports, weather forecasts, infrastructure telemetry, and machine learning models to forecast civic failures before they cascade.
+          <p className="text-base text-slate-600 mt-2 max-w-2xl">
+            Where flooding, water, road, power and heat problems are most likely next, and what to do first.
           </p>
         </div>
 
@@ -105,7 +108,7 @@ export const RiskMap: React.FC<RiskMapProps> = ({ riskZones, incidents, onSelect
               onClick={() => setSelectedCategory(cat.id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 isSelected
-                  ? 'bg-amber-500 text-slate-950 shadow-xs font-bold'
+                  ? 'bg-indigo-600 text-white shadow-xs font-bold'
                   : 'bg-white text-slate-700 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
               }`}
             >
