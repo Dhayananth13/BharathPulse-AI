@@ -191,7 +191,7 @@ const Steps: React.FC = () => {
     },
     {
       title: 'Verify',
-      text: 'The case stays open until evidence from the site shows the work is done.',
+      text: 'Asks the crew for a photo and a checklist, then reviews them before sign-off.',
       art: (
         <ul className="bp-art-checks">
           {['Leak stopped', 'Road clear', 'Photo from the site'].map((c) => (
